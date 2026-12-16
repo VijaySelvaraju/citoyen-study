@@ -1,4 +1,4 @@
-# Citoyen — V1.2
+# Citoyen — V1.3
 
 A bilingual, mobile-friendly study reader for the **May 2026 Livret du citoyen**. French and English extracts are paired by original PDF page, preserving all 83 page sections, the five parts, appendices and 14 editorial notes. This is an independent, unofficial guide.
 
@@ -10,12 +10,12 @@ For a portable copy, run `npm run build` followed by `python3 scripts/standalone
 
 ## Version 1
 
-- French, English and bilingual comparison views. Comparison is side by side on wide screens and stacked on phones; alignment is by PDF page, not sentence.
+- French, English and bilingual comparison views. Comparison is paired by semantic passage on wide screens and reveals English on demand on narrow phones. Some passages align by section or page, rather than sentence; comparison can reposition sidebars to keep their translations together. Single-language views retain the original extracted block order.
 - Five-part navigation, original PDF page links, appendices, previous/next navigation and page jump.
 - Search across both languages, ignoring accents and case. Keyboard shortcut: Ctrl/Cmd + K.
-- Explicit “mark as read”, bookmarks, last page and relative reading position stored locally.
+- Explicit “mark as read” or mark-and-continue with undo, bookmarks, last page and passage-aware reading position stored locally.
 - Adjustable text, globally accessible Light/Dark/AMOLED theme controls, distraction-free focus mode and reduced-motion support.
-- Progress/bookmark JSON export and merge import, without an account.
+- Progress/bookmark JSON export, previewed merge or exact-replace import (with a local safety snapshot), without an account.
 - Install manifest and service worker caching the complete site. A visible status confirms when offline preparation has finished. A new release offers a reload action.
 - Source limitations and dated editorial notes are visible and remain separate from the extracted booklet text.
 - No analytics, paid services, runtime dependencies, remote fonts, account or backend.
@@ -127,3 +127,11 @@ Validation adds asset-to-page/cache coverage, map-dialog zoom/close behavior and
 ### Three appearance choices
 
 V1.2 also adds a regular charcoal Dark theme: page background `#14161c`, reading/card surfaces `#1e212a`, softened light text and muted blue accents. Light stays white; AMOLED stays pure black. All three text palettes meet 4.5:1 contrast against their page and reading surfaces. Existing saved dark preferences migrate to AMOLED without changing appearance or losing study progress. Phones use a compact labelled appearance select to avoid crowding the language controls; wider screens display all three buttons. The current suite has 19 passing tests, including migration and the phone selector.
+
+## V1.3 — reading workflow and accessibility
+
+- 259 bilingual passage groups across all 83 pages; original supplied text retained in both languages. Narrow screens reveal the English passage on demand; wide screens align the two languages.
+- Faster study navigation, resume/next unread, mark-and-continue with undo, highlighted accent-insensitive search with passage links, and explicit text size controls.
+- All three themes and existing progress/bookmarks remain compatible, subject to normal browser-storage limitations.
+- More usable scrollable tables, map zoom, compact headers, drawer and dialog keyboard controls, and previewed backup import.
+- The 16 December 2026 review re-ran the build and automated regression suite. Physical Fold testing, device-specific PWA installation, offline reload and a full content/translation accuracy review remain separate checks.

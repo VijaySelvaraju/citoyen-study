@@ -1,7 +1,17 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="description" content="Étudiez le Livret du citoyen en français et en anglais. Un guide indépendant, bilingue et accessible hors ligne.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Étudiez le Livret du citoyen en français et en anglais. Un guide indépendant, bilingue et accessible hors ligne.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Citoyen — Guide d’étude bilingue du Livret du citoyen">
+<meta property="og:description" content="Étudiez les 83 pages du Livret du citoyen (édition mai 2026) en français et en anglais, sans compte ni publicité, accessible hors ligne.">
+<meta property="og:url" content="https://vijayselvaraju.github.io/citoyen-study/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary">
 <title>Citoyen — Un pas à la fois</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./styles.css">
 <script src="./app.js" type="module"></script>
@@ -13,15 +23,44 @@
 <h1>Citoyen</h1>
 <p>Étudiez le Livret du citoyen en français et en anglais, page par page.</p>
 <p lang="en">Study the Citizen’s Booklet in French and English, page by page.</p>
-<p>Édition source / Source edition · Mai / May 2026</p>
+<p>Édition imprimée / Printed edition · Mai / May 2026</p>
 <p><a href="https://www.immigration.interieur.gouv.fr/documentation/guides-textes-et-brochures/livret-du-citoyen.html" target="_blank" rel="noopener">Livret officiel / Official booklet ↗</a></p>
 <p class="loading" role="status">Ouverture du livret… · Opening your guide…</p>
 <p><a href="./source-fr.md">Lire le texte français</a> · <a href="./source-en.md" lang="en">Read the English text</a></p>
 <noscript><p>Pour utiliser le lecteur interactif, activez JavaScript. Les textes ci-dessus restent accessibles.</p><p lang="en">Enable JavaScript to use the interactive reader. The texts linked above are available to read.</p></noscript>
 </main>
 </div>
-<dialog id="search-dialog" aria-labelledby="search-label"><div class="search-head"><label id="search-label" for="search-input">Rechercher / Search</label><button class="icon-button" id="close-search" aria-label="Fermer / Close">✕</button></div><input id="search-input" type="search" autocomplete="off" placeholder="Laïcité, 1789, droits…"><div id="results" aria-live="polite"></div></dialog>
-<dialog id="about-dialog" aria-labelledby="about-title"><div class="search-head"><h2 id="about-title">À propos / About</h2><button class="icon-button" id="close-about" aria-label="Fermer / Close">✕</button></div><div id="about-body"></div></dialog>
-<dialog id="figure-dialog" aria-labelledby="figure-title" aria-describedby="figure-caption"><div class="figure-toolbar"><h2 id="figure-title">Image du livret / Booklet image</h2><button class="soft-button" id="figure-zoom" aria-pressed="false">Taille réelle / zoom</button><button class="soft-button" id="close-figure">Fermer ✕</button></div><div id="figure-pan" tabindex="0" aria-label="Image agrandie / Enlarged image"><img id="figure-image" alt=""></div><p id="figure-caption"></p><a id="figure-source" target="_blank" rel="noopener"></a></dialog>
-<div id="toast" role="status"></div>
+<dialog id="search-dialog" aria-labelledby="search-label">
+  <div class="search-head">
+    <label id="search-label" for="search-input">Rechercher / Search</label>
+    <button type="button" class="icon-button" id="close-search" aria-label="Fermer / Close">✕</button>
+  </div>
+  <div class="search-field">
+    <input id="search-input" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Laïcité, 1789, droits…">
+    <button type="button" class="soft-button search-clear" id="clear-search" aria-label="Effacer / Clear" hidden>✕</button>
+  </div>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<dialog id="about-dialog" aria-labelledby="about-title">
+  <div class="search-head">
+    <h2 id="about-title">À propos / About</h2>
+    <button type="button" class="icon-button" id="close-about" aria-label="Fermer / Close">✕</button>
+  </div>
+  <div id="about-body"></div>
+</dialog>
+<dialog id="figure-dialog" aria-labelledby="figure-title" aria-describedby="figure-caption">
+  <div class="figure-toolbar">
+    <h2 id="figure-title">Image du livret / Booklet image</h2>
+    <div class="figure-zoom-group" role="group" aria-label="Contrôles de zoom / Zoom controls">
+      <button type="button" class="soft-button" id="figure-zoom-out" aria-label="Réduire / Zoom out">−</button>
+      <button type="button" class="soft-button" id="figure-zoom" aria-pressed="false">Ajuster / Fit</button>
+      <button type="button" class="soft-button" id="figure-zoom-in" aria-label="Agrandir / Zoom in">+</button>
+    </div>
+    <button type="button" class="soft-button" id="close-figure">Fermer ✕</button>
+  </div>
+  <div id="figure-pan" tabindex="0" aria-label="Image agrandie / Enlarged image"><img id="figure-image" alt=""></div>
+  <p id="figure-caption"></p>
+  <a id="figure-source" target="_blank" rel="noopener"></a>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
 </body></html>
